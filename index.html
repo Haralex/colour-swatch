@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colour Swatch Maker</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Colour Swatch Maker</h1>
+      <p class="subtitle">Pick a colour or mix your own with the sliders</p>
+    </header>
+
+    <main>
+      <!-- Swatch preview -->
+      <section class="preview-section">
+        <div class="swatch-large" id="swatch"></div>
+        <div class="swatch-info">
+          <div class="info-row">
+            <span class="label">HEX</span>
+            <span class="value mono" id="hex-val">#7B3F00</span>
+            <button class="copy-btn" id="copy-hex" title="Copy">⎘</button>
+          </div>
+          <div class="info-row">
+            <span class="label">RGB</span>
+            <span class="value mono" id="rgb-val">rgb(123, 63, 0)</span>
+            <button class="copy-btn" id="copy-rgb" title="Copy">⎘</button>
+          </div>
+          <div class="info-row">
+            <span class="label">HSL</span>
+            <span class="value mono" id="hsl-val">hsl(31°, 100%, 24%)</span>
+          </div>
+          <div class="colour-name" id="colour-name">Brown</div>
+        </div>
+      </section>
+
+      <!-- RGB Sliders -->
+      <section class="sliders-section card">
+        <h2>Mix with RGB sliders</h2>
+        <div class="slider-group">
+          <label>Red <span class="slider-val" id="r-val">123</span></label>
+          <input type="range" id="r" min="0" max="255" value="123" class="slider slider-r" />
+        </div>
+        <div class="slider-group">
+          <label>Green <span class="slider-val" id="g-val">63</span></label>
+          <input type="range" id="g" min="0" max="255" value="63" class="slider slider-g" />
+        </div>
+        <div class="slider-group">
+          <label>Blue <span class="slider-val" id="b-val">0</span></label>
+          <input type="range" id="b" min="0" max="255" value="0" class="slider slider-b" />
+        </div>
+        <div class="hex-input-row">
+          <label>HEX</label>
+          <input type="text" id="hex-input" class="hex-input" value="#7B3F00" maxlength="7" placeholder="#RRGGBB" />
+          <input type="color" id="color-picker" value="#7B3F00" class="native-picker" title="Open colour picker" />
+        </div>
+      </section>
+
+      <!-- RYB breakdown -->
+      <section class="ryb-section card">
+        <h2>Colour mixing breakdown</h2>
+        <p class="ryb-note">How to mix this colour using <strong>primary pigments</strong> (Red · Yellow · Blue)</p>
+        <div class="ryb-bars" id="ryb-bars"></div>
+        <div class="mix-recipe" id="mix-recipe"></div>
+      </section>
+
+      <!-- Named colour palette -->
+      <section class="palette-section">
+        <h2>Named colours</h2>
+        <div class="palette-search">
+          <input type="text" id="search" placeholder="Search colours…" />
+        </div>
+        <div class="palette-grid" id="palette"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
